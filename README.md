@@ -1,6 +1,33 @@
-# CloudPulse — Distributed Uptime, Log & Incident Intelligence Platform (India Edition)
+<p align="center">
+  <img src="docs/images/cloudpulse-banner.jpg" alt="CloudPulse — Distributed Uptime, Log & Incident Intelligence (AWS ap-south-1)" width="100%" />
+</p>
 
-A full-stack, cloud-native **CS Final-Year Project** built from scratch for a **Cloud Engineering / DevOps / SRE career** — defaulting to **AWS `ap-south-1` (Mumbai)** and **`Asia/Kolkata` (IST)**.
+<h1 align="center">CloudPulse</h1>
+
+<p align="center">
+  <strong>Distributed Uptime, Log &amp; Incident Intelligence Platform — India Edition (<code>ap-south-1</code> Mumbai · <code>IST</code>)</strong><br/>
+  Built from scratch as a CS Final-Year Full-Stack &amp; Cloud/DevOps Career Showcase.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12"/>
+  <img src="https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white" alt="FastAPI"/>
+  <img src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black" alt="React 18"/>
+  <img src="https://img.shields.io/badge/TypeScript-5.5-3178C6?logo=typescript&logoColor=white" alt="TypeScript"/>
+  <img src="https://img.shields.io/badge/AWS-ap--south--1%20Mumbai-FF9900?logo=amazonaws&logoColor=white" alt="AWS ap-south-1"/>
+  <img src="https://img.shields.io/badge/Terraform-IaC-7B42BC?logo=terraform&logoColor=white" alt="Terraform"/>
+  <img src="https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white" alt="Docker"/>
+</p>
+
+---
+
+## Preview
+
+<p align="center">
+  <img src="docs/images/cloudpulse-login.png" alt="CloudPulse Workspace Sign-In (India Edition)" width="90%" />
+</p>
+
+---
 
 ## Architecture
 
