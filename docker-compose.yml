@@ -1,0 +1,89 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: cloudpulse
+      POSTGRES_USER: cloudpulse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cloudpulse_dev_pw}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cloudpulse"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  demo-target:
+    build:
+      context: ./backend
+    command: ["uvicorn", "demo_target:app", "--host", "0.0.0.0", "--port", "8090"]
+    volumes:
+      - ./demo-target/server.py:/app/demo_target.py:ro
+    expose:
+      - "8090"
+
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://cloudpulse:${POSTGRES_PASSWORD:-cloudpulse_dev_pw}@postgres:5432/cloudpulse
+      REDIS_URL: redis://redis:6379/0
+      CLOUD_REGION: ap-south-1
+      APP_TIMEZONE: Asia/Kolkata
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production-jwt-secret}
+      DEMO_TARGET_ORIGINS: http://demo-target:8090,http://127.0.0.1:8090
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    expose:
+      - "8000"
+
+  frontend:
+    build: ./frontend
+    expose:
+      - "80"
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./infra/nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - api
+      - frontend
+      - demo-target
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./infra/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - api
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin123}
+    depends_on:
+      - prometheus
+
+volumes:
+  pg_data:
+  redis_data:
